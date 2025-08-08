@@ -9,15 +9,18 @@ interface BecariosListProps {
 const BecariosList = ({becario}: BecariosListProps) => {
     return (
         <div className='becario-container'>
-            <h3 className='becario-title'>Becario {becario.name}</h3>
+            <h3 className='becario-title'>{becario.name.first} {becario.name.last}</h3>
+            <figure className='becario-picture'>
+                <img src={becario.picture.large} alt={becario.name.first} />
+            </figure>
             <div className='becario-info'>
                 <li>
-                    <span>Usuario:</span> 
-                    <p>{becario.username}</p> 
+                    <span>Edad:</span> 
+                    <p>{becario.registered.age}</p> 
                 </li>
                 <li>
                     <span>Telefono:</span> 
-                    <p>{becario.phone}</p> 
+                    <p>{becario.cell}</p> 
                 </li>
                 <li>
                     <span>Correo:</span> 
@@ -25,11 +28,7 @@ const BecariosList = ({becario}: BecariosListProps) => {
                 </li>
                 <li>
                     <span>Ciudad:</span> 
-                    <p>{becario.address.city}</p> 
-                </li>
-                <li>
-                    <span>Empresa:</span> 
-                    <p>{becario.company.name}</p> 
+                    <p>{becario.location.city}</p> 
                 </li>
             </div>
         </div>

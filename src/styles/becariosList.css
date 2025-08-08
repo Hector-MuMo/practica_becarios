@@ -6,18 +6,27 @@
     border-radius: 15px;
 }
 
-li.becario-info {
+.becario-info li {
     margin: 5px 0;
+    text-align: start;
 }
 
-p,
-li.becario-info {
+.becario-info li span  {
+    color: #393e46;
+}
+
+.becario-info li p {
     display: inline-block;
     margin: 0 5px;
 }
 
 .becario-title {
     color: #393e46;
+}
+
+.becario-picture {
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 .becario-info {

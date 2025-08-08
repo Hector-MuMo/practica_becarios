@@ -16,9 +16,11 @@ const useBecarios = (url: string): useBecariosReturn  => {
             const res = await axios.get(api, {
                 method: "GET"
             })
-            const isArray = Array.isArray(res.data);
+            const isArray = Array.isArray(res.data.results);
+            console.log(res.data.results);
+            
             if(res && res.data && isArray) {
-                setBecarios(res.data)
+                setBecarios(res.data.results)
                 setError(false)
             } else {
                 throw Error;

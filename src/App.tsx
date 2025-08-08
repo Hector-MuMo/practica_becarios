@@ -1,23 +1,31 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import Loading from './components/Loading';
 import useBecarios from './hooks/useBecarios'
 import type { Becario } from './types/becario';
+import { Error } from './components/Error';
+import Pagination from './components/Pagination';
 
 import './App.css'
-import { Error } from './components/Error';
 
 const BecariosList = lazy(() => import('./components/BecariosList'));
 
-const url = "https://jsonplaceholder.typicode.com/users";
 
 function App() {
+  const [ pageNum, setPageNum ] = useState<number>(1);
+  const url = `https://randomuser.me/api/?page=${pageNum}&results=10&seed=abc&nat=es`;
   const { becarios, error } = useBecarios(url);
 
   const itemsList = becarios.map((becario: Becario) =>
-    <Suspense key={becario.id} fallback={<Loading />}>
+    <Suspense key={becario.id.value} fallback={<Loading />}>
       <BecariosList becario={becario} />
     </Suspense>
   )
+
+  const handlePages = (num: number) => {
+    console.log(num);
+    setPageNum(num)
+    
+  }
 
   return (
     <>
@@ -29,6 +37,7 @@ function App() {
             ? <Error/>
             : itemsList}
         </section>
+        <Pagination pages={5} onClick={handlePages}/>
       </div>
     </>
   )
